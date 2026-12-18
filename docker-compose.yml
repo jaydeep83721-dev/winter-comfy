@@ -1,0 +1,13 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: layerline-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,dynamodb
+      - DEBUG=0
+      - AWS_DEFAULT_REGION=ap-south-1
+      - PERSISTENCE=1
+    volumes:
+      - "./.localstack:/var/lib/localstack"

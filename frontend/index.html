@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layerline — Pack for two climates, not one</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-ink: #000000;
+      --color-canvas: #ffffff;
+      --color-muted: #999999;
+      --color-rule: #cccccc;
+      --color-nav-dark: #262626;
+      --font-sans: "Commercial Gräphik Web", "Inter", Arial, sans-serif;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(16px, 15.4px + 0.15vw, 18px);
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Typography Recipes */
+    .display {
+      font-size: clamp(40px, 26.9px + 3.36vw, 84px);
+      line-height: 1.05;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+      margin: 0;
+    }
+    .statement {
+      font-size: clamp(32px, 22.5px + 2.44vw, 64px);
+      line-height: 1.1;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+      margin: 0;
+    }
+    .heading {
+      font-size: clamp(28px, 24.4px + 0.92vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      font-weight: 400;
+      margin: 0;
+    }
+    .closing-line {
+      font-size: clamp(24px, 22.2px + 0.46vw, 30px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      font-weight: 400;
+      margin: 0;
+    }
+    .label-medium {
+      font-size: clamp(20px, 18.8px + 0.31vw, 24px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      font-weight: 400;
+      margin: 0;
+    }
+    .proof-number {
+      font-size: clamp(128px, 18vw, 284.2px);
+      line-height: 0.8;
+      letter-spacing: -0.05em;
+      font-weight: 400;
+      margin: 0;
+    }
+    .muted { color: var(--color-muted); }
+
+    /* Plain text actions */
+    .text-action {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--color-ink);
+      font-family: inherit;
+      font-weight: 400;
+      font-size: clamp(16px, 15.4px + 0.15vw, 18px);
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .text-action:hover { opacity: 0.4; }
+    .text-action:active { opacity: 0.3; }
+    .text-action.underline {
+      border-bottom: 1px solid var(--color-ink);
+      padding-bottom: 2px;
+    }
+    .text-action-lg {
+      font-size: clamp(20px, 18.8px + 0.31vw, 24px);
+      letter-spacing: -0.05em;
+    }
+
+    /* Editorial Container & 24-col Grid */
+    .editorial-container {
+      max-width: 1405px;
+      margin: 0 auto;
+      padding: 0 17.7px;
+    }
+    .grid-24 {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 16.8px;
+    }
+    .rule-top { border-top: 1px solid var(--color-rule); }
+    .rule-bottom { border-bottom: 1px solid var(--color-rule); }
+
+    /* Cinematic Opening Stage (no headline stamped on media) */
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      height: min(92vh, 917px);
+      min-height: 520px;
+      background: var(--color-ink);
+      overflow: hidden;
+    }
+    .cinema-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Floating Navigation Capsule */
+    .nav-capsule-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 30px;
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+      padding: 0 12px;
+    }
+    .nav-capsule {
+      pointer-events: auto;
+      width: min(575px, 100%);
+      height: 46px;
+      border-radius: 20px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--color-canvas);
+      background-color: rgba(255, 255, 255, 0.4);
+      background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0px, rgba(0, 0, 0, 0.85) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      font-size: 17.6px;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .nav-aside {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.92;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .current-chip {
+      background: var(--color-canvas);
+      color: var(--color-ink);
+      height: 28px;
+      border-radius: 12px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 15.4px;
+      letter-spacing: -0.04em;
+    }
+    .nav-plus {
+      background: transparent;
+      border: 0;
+      color: var(--color-canvas);
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.35s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.3s var(--ease);
+    }
+    .nav-plus:hover { opacity: 0.6; }
+    .nav-plus.open { transform: rotate(45deg); }
+
+    /* Nav Drawer */
+    .nav-drawer {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%) translateY(10px);
+      width: min(575px, calc(100% - 24px));
+      border-radius: 20px;
+      padding: 18px 20px;
+      background-color: rgba(255, 255, 255, 0.4);
+      background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0px, rgba(0, 0, 0, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--color-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      z-index: 49;
+    }
+    .nav-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drawer a {
+      color: var(--color-canvas);
+      text-decoration: none;
+      transition: opacity 0.3s var(--ease);
+    }
+    .nav-drawer a:hover { opacity: 0.45; }
+
+    /* Indented intro */
+    .intro-section { padding-top: 35.3px; padding-bottom: 64px; }
+    .indented-display { text-indent: 24%; }
+    .status-strip {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-rule);
+      font-size: 15.4px;
+    }
+
+    /* Trip Form (Flat Hairline Inputs) */
+    .planner-section { padding: 48px 0 64px; }
+    .field-grid {
+      grid-column: 7 / span 18;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 16.8px;
+    }
+    .label-col { grid-column: 1 / span 5; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid var(--color-ink);
+      padding-bottom: 8px;
+    }
+    .field label {
+      font-size: 14px;
+      color: var(--color-muted);
+      letter-spacing: -0.02em;
+    }
+    .field input, .field select {
+      border: 0;
+      background: transparent;
+      color: var(--color-ink);
+      font-family: inherit;
+      font-size: clamp(20px, 18.8px + 0.31vw, 24px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      padding: 0;
+      outline: none;
+      width: 100%;
+    }
+    .field-actions {
+      grid-column: 7 / span 18;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    /* Wardrobe Upload & Quick Chips (Media Contact Sheet) */
+    .closet-section { padding: 48px 0 64px; }
+    .drop-zone {
+      grid-column: 7 / span 18;
+      border-top: 1px solid var(--color-ink);
+      border-bottom: 1px solid var(--color-rule);
+      padding: 28px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: opacity 0.3s var(--ease);
+    }
+    .drop-zone:hover { opacity: 0.65; }
+    .quick-chips {
+      grid-column: 7 / span 18;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 14px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px 16.8px;
+      margin-top: 32px;
+    }
+    .garment-tile { display: flex; flex-direction: column; }
+    .garment-visual {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background: #f2f2f2;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .garment-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .swatch-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: -0.02em;
+      padding: 12px;
+      align-self: flex-end;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .media-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      column-gap: 16.8px;
+      margin-top: 6px;
+    }
+    .caption-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--color-muted);
+    }
+    .fabric-select {
+      border: 0;
+      border-bottom: 1px solid var(--color-rule);
+      background: transparent;
+      color: var(--color-ink);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+
+    /* Monumental Proof Numeral */
+    .proof-section { padding: 64px 0; }
+    .proof-band {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .proof-sub {
+      margin-top: 24px;
+    }
+    .proof-sub-left { grid-column: 1 / span 6; }
+    .proof-sub-right { grid-column: 17 / span 8; }
+
+    /* Numbered Editorial Rows (Peel-Off Timeline) */
+    .timeline-section { padding: 32px 0 64px; }
+    .numbered-row {
+      border-top: 1px solid var(--color-rule);
+      padding: clamp(18px, 6px + 1.53vw, 32px) 9.3px;
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 16.8px;
+      align-items: start;
+    }
+    .numbered-row:last-child { border-bottom: 1px solid var(--color-rule); }
+    .row-num { grid-column: 15 / span 3; }
+    .row-body { grid-column: 18 / span 7; }
+    .row-stage-meta { margin-top: 8px; font-size: 15.4px; color: var(--color-muted); }
+
+    /* Bag Split + Set Range */
+    .split-section { padding: 64px 0; }
+    .bag-col-left { grid-column: 1 / span 11; }
+    .bag-col-right { grid-column: 14 / span 11; }
+    .checklist-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-rule);
+      cursor: pointer;
+    }
+    .checklist-row input {
+      accent-color: #000000;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    .checklist-row.done .item-name {
+      text-decoration: line-through;
+      color: var(--color-muted);
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-rule);
+      align-items: baseline;
+    }
+
+    /* Footer */
+    .contact-footer {
+      background: var(--color-canvas);
+      margin-top: clamp(96px, 82.9px + 3.36vw, 140px);
+      padding: 0 17.7px 144px;
+    }
+    .footer-invite { grid-column: 7 / span 10; }
+    .footer-right-a { grid-column: 19 / span 3; }
+    .footer-right-b { grid-column: 22 / span 3; }
+
+    /* Responsive */
+    @media (max-width: 1023px) {
+      .indented-display { text-indent: 0; }
+      .label-col, .field-grid, .field-actions, .drop-zone, .quick-chips,
+      .proof-sub-left, .proof-sub-right, .bag-col-left, .bag-col-right,
+      .footer-invite, .footer-right-a, .footer-right-b {
+        grid-column: 1 / -1;
+      }
+      .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .row-num { grid-column: 1 / span 6; }
+      .row-body { grid-column: 7 / -1; }
+    }
+    @media (max-width: 640px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: 1fr; }
+      .nav-aside { display: none; }
+      .cinema-stage { height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Cinematic Product Opening (Full-bleed thermal shift sculpture) -->
+  <section class="cinema-stage" aria-label="Dual climate transit visual">
+    <svg viewBox="0 0 1440 917" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="coldPlane" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0b1f2e" />
+          <stop offset="55%" stop-color="#19546e" />
+          <stop offset="100%" stop-color="#60a5b8" />
+        </linearGradient>
+        <linearGradient id="warmPlane" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1a120b" />
+          <stop offset="50%" stop-color="#b85a27" />
+          <stop offset="100%" stop-color="#f2b866" />
+        </linearGradient>
+        <radialGradient id="glassOrb" cx="42%" cy="38%" r="58%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+          <stop offset="45%" stop-color="#0e171f" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.98" />
+        </radialGradient>
+        <linearGradient id="edgeBevel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="917" fill="#000000" />
+      <!-- Northern winter plane exiting left/top -->
+      <polygon points="-80,-40 960,-40 620,960 -80,960" fill="url(#coldPlane)" />
+      <!-- Southern warm plane exiting right/bottom -->
+      <polygon points="960,-40 1520,-40 1520,960 620,960" fill="url(#warmPlane)" />
+      <!-- Crisp transit divider line -->
+      <line x1="960" y1="-40" x2="620" y2="960" stroke="url(#edgeBevel)" stroke-width="2" />
+      <!-- Sculptural dark glass transit ring -->
+      <circle cx="790" cy="458" r="295" fill="url(#glassOrb)" />
+      <circle cx="790" cy="458" r="295" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+      <circle cx="790" cy="458" r="196" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+      <line x1="410" y1="458" x2="1170" y2="458" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+    </svg>
+  </section>
+
+  <!-- 2. Indented Editorial Introduction -->
+  <section class="editorial-container intro-section" id="overview">
+    <h1 class="display indented-display">
+      Leave Uttar Pradesh at 14°C in a hoodie, step off the train in Bengaluru at 28°C in cotton—Layerline maps what to wear, what to peel off, and how few clothes to actually pack.
+    </h1>
+    <div class="status-strip">
+      <span>Layerline · Local AWS (LocalStack S3 + DynamoDB) &amp; Ollama Vision</span>
+      <span id="runtime-mode" class="muted">Checking backend status…</span>
+    </div>
+  </section>
+
+  <!-- 3. Trip Planner Controls -->
+  <section class="editorial-container planner-section rule-top" id="trip">
+    <div class="grid-24">
+      <div class="label-col">
+        <p class="body">Trip parameters</p>
+        <p class="muted" style="margin-top:8px;">Origin &amp; destination pull live forecasts from Open-Meteo.</p>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="origin">Origin city</label>
+          <input id="origin" type="text" value="Lucknow" />
+        </div>
+        <div class="field">
+          <label for="destination">Destination city</label>
+          <input id="destination" type="text" value="Bengaluru" />
+        </div>
+        <div class="field">
+          <label for="days">Duration (days)</label>
+          <input id="days" type="number" min="1" max="14" value="4" />
+        </div>
+        <div class="field">
+          <label for="travelMode">Travel mode</label>
+          <select id="travelMode">
+            <option value="train_ac">Overnight Train (AC)</option>
+            <option value="train_sleeper">Overnight Train (Sleeper)</option>
+            <option value="flight">Flight</option>
+            <option value="bus">Overnight Bus</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="activity">Trip activity</label>
+          <select id="activity">
+            <option value="casual">Casual / Family visit</option>
+            <option value="picnic">Picnic / Day out</option>
+            <option value="camping">Camping / Outdoor night</option>
+            <option value="wedding">Winter wedding / Festive</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button id="planBtn" class="text-action text-action-lg underline" style="text-align:left;">Build transit plan →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Multi-Photo Upload & Wardrobe Contact Sheet -->
+  <section class="editorial-container closet-section rule-top" id="closet">
+    <div class="grid-24">
+      <div class="label-col">
+        <p class="body">Wardrobe &amp; fabric scan</p>
+        <p class="muted" style="margin-top:8px;">Drop multiple photos. Ollama estimates fabric, warmth (1–5), and best transit stage; tap any fabric to override.</p>
+      </div>
+
+      <label class="drop-zone" for="fileInput">
+        <span class="label-medium" id="drop-label">Upload clothing photos (S3 → Ollama Vision)</span>
+        <span class="muted">Select 1–8 images · JPEG / PNG</span>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+      </label>
+
+      <div class="quick-chips">
+        <span class="muted" style="margin-right:6px;">Or quick-add:</span>
+        <button class="text-action underline" data-chip="hoodie">+ Fleece Hoodie</button>
+        <button class="text-action underline" data-chip="puffer">+ Nylon Puffer</button>
+        <button class="text-action underline" data-chip="tee">+ Cotton Tee</button>
+        <button class="text-action underline" data-chip="sweater">+ Wool Sweater</button>
+        <button class="text-action underline" data-chip="jeans">+ Travel Jeans</button>
+        <button class="text-action underline" data-chip="cap">+ Wool Cap &amp; Socks</button>
+      </div>
+    </div>
+
+    <div class="media-grid" id="closetGrid"></div>
+  </section>
+
+  <!-- 5. Monumental Proof Numeral -->
+  <section class="editorial-container proof-section" id="plan">
+    <div class="proof-band">
+      <h2 class="proof-number" id="proofNum">+17°C</h2>
+      <div style="max-width:340px;">
+        <p class="label-medium" id="proofLabel">Climate swing · Lucknow to Bengaluru</p>
+        <p class="muted" style="margin-top:6px;" id="proofSubLabel">Peak destination minus lowest departure forecast.</p>
+      </div>
+    </div>
+
+    <div class="grid-24 proof-sub">
+      <div class="proof-sub-left">
+        <p class="heading" id="inventorySummary">0 items scanned</p>
+      </div>
+      <div class="proof-sub-right">
+        <p id="aiSummary">Enter your route and build your transit plan to see the peel-off schedule, carry-on split, and minimum-to-maximum set count.</p>
+        <div id="gapsBox" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Numbered Editorial Rows (Peel-Off Transit Timeline) -->
+  <section class="editorial-container timeline-section" id="timeline">
+    <div id="timelineRows"></div>
+  </section>
+
+  <!-- 7. Bag Split & Min / Rec / Max + 1 Buffer -->
+  <section class="editorial-container split-section rule-top" id="bags">
+    <div class="grid-24">
+      <div class="bag-col-left">
+        <p class="heading">Wear / Carry-On (Daypack)</p>
+        <p class="muted" style="margin-top:6px; margin-bottom:18px;">Keep these within arm's reach during overnight transit.</p>
+        <div id="carryOnList"></div>
+      </div>
+
+      <div class="bag-col-right">
+        <p class="heading">Main Suitcase</p>
+        <p class="muted" style="margin-top:6px; margin-bottom:18px;">Stay zipped until you reach your destination.</p>
+        <div id="suitcaseList"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px;">
+      <p class="label-medium" style="margin-bottom:14px;">Set range &amp; worst-case buffer</p>
+      <div class="matrix-row rule-top muted">
+        <span>Category</span><span>Minimum</span><span>Recommended</span><span>Maximum</span>
+      </div>
+      <div id="setMatrix"></div>
+      <div class="status-strip" style="border-top:0; padding-top:18px;">
+        <span id="bufferNote"></span>
+        <span id="weightNote" class="muted"></span>
+      </div>
+      <p class="muted" style="margin-top:12px;" id="returnReminder"></p>
+      <div style="margin-top:20px; display:flex; gap:24px; flex-wrap:wrap;">
+        <button id="copyChecklistBtn" class="text-action underline">Copy WhatsApp / Parent checklist</button>
+        <span id="copyStatus" class="muted"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Understated Closing Footer -->
+  <footer class="editorial-container contact-footer">
+    <div class="grid-24">
+      <div class="footer-invite">
+        <p class="closing-line">
+          One warm layer on your back.<br />
+          Half a suitcase left empty ↓
+        </p>
+        <div style="margin-top:36px; display:flex; flex-direction:column; gap:10px;">
+          <a class="text-action" href="#trip">Edit route parameters</a>
+          <a class="text-action" href="#closet">Scan another garment</a>
+          <a class="text-action" href="#bags">Jump to bag split</a>
+        </div>
+      </div>
+      <div class="footer-right-a">
+        <p class="muted" style="margin:0 0 8px;">Stack</p>
+        <p style="margin:0;">LocalStack S3<br />DynamoDB<br />Ollama Vision<br />Open-Meteo</p>
+      </div>
+      <div class="footer-right-b">
+        <p class="muted" style="margin:0 0 8px;">Event</p>
+        <p style="margin:0;">Winter Hacks<br />Bharat Builds<br />Dec 17–20, 2026<br />IST Online</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Nav Drawer & Floating Capsule -->
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#overview">Overview</a>
+    <a href="#trip">Trip</a>
+    <a href="#closet">Wardrobe</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#bags">Bag Split</a>
+  </div>
+
+  <div class="nav-capsule-wrap">
+    <nav class="nav-capsule" aria-label="Floating navigation">
+      <div class="nav-left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="4" fill="#ffffff" />
+          <rect x="2" y="11" width="14" height="4" fill="#ffffff" fill-opacity="0.7" />
+          <rect x="2" y="17" width="9" height="3" fill="#ffffff" fill-opacity="0.45" />
+        </svg>
+        <span class="nav-aside" id="navAside">Layerline · Two climates, one light bag</span>
+      </div>
+      <div class="nav-right">
+        <span class="current-chip" id="navChip">Overview</span>
+        <button class="nav-plus" id="navPlus" aria-label="Toggle section menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <line x1="8" y1="1" x2="8" y2="15" stroke="#ffffff" stroke-width="1.5" />
+            <line x1="1" y1="8" x2="15" y2="8" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const API_BASE = window.location.protocol.startsWith("http") && window.location.port === "8000"
+      ? ""
+      : "http://localhost:8000";
+
+    const QUICK_PRESETS = {
+      hoodie: { item_type: "Fleece Hoodie", category: "mid", fabric: "fleece", warmth: 4, breathability: 2, best_stage: "Transit (AC / Overnight)", note: "Soft brushed fleece traps heat on overnight trains and zips off on arrival." },
+      puffer: { item_type: "Nylon Puffer", category: "outer", fabric: "nylon", warmth: 5, breathability: 2, best_stage: "Departure (Cold)", note: "Wind-blocking shell for foggy mornings; compresses into a small carry-on sleeve." },
+      tee: { item_type: "Cotton Tee", category: "top", fabric: "cotton", warmth: 1, breathability: 5, best_stage: "Destination (Warm)", note: "Light breathable cotton base layer; solo wear once temperatures pass 24°C." },
+      sweater: { item_type: "Wool Sweater", category: "mid", fabric: "wool", warmth: 4, breathability: 3, best_stage: "Departure (Cold)", note: "Warm knit mid-layer that stays fresh across multiple days." },
+      jeans: { item_type: "Travel Jeans", category: "bottom", fabric: "denim", warmth: 3, breathability: 3, best_stage: "Transit (AC / Overnight)", note: "Sturdy mid-weight weave suitable for re-wearing across 2–3 days." },
+      cap: { item_type: "Wool Cap & Socks", category: "accessory", fabric: "wool", warmth: 4, breathability: 2, best_stage: "Transit (AC / Overnight)", note: "Stops overnight window drafts; keep in your top daypack pocket." },
+    };
+
+    const SWATCH_COLORS = {
+      cotton: "linear-gradient(135deg, #d7d2c9 0%, #8e8a82 100%)",
+      fleece: "linear-gradient(135deg, #27445d 0%, #10202e 100%)",
+      wool: "linear-gradient(135deg, #5c3a21 0%, #2b190d 100%)",
+      nylon: "linear-gradient(135deg, #1b4d5c 0%, #09181f 100%)",
+      polyester: "linear-gradient(135deg, #3f4b56 0%, #1d2228 100%)",
+      denim: "linear-gradient(135deg, #243b55 0%, #141e30 100%)",
+      blend: "linear-gradient(135deg, #555555 0%, #222222 100%)",
+    };
+
+    let backendOnline = false;
+    let closetItems = [];
+    let currentPlan = null;
+    let checkedSet = new Set();
+
+    async function checkBackend() {
+      try {
+        const res = await fetch(`${API_BASE}/api/health`);
+        if (res.ok) {
+          backendOnline = true;
+          document.getElementById("runtime-mode").textContent = "Connected · LocalStack + Ollama API";
+          const c = await fetch(`${API_BASE}/api/closet`);
+          if (c.ok) {
+            const data = await c.json();
+            closetItems = data.items || [];
+          }
+          return;
+        }
+      } catch (_) {}
+      backendOnline = false;
+      document.getElementById("runtime-mode").textContent = "Preview mode · Connect FastAPI on :8000 for live S3/DynamoDB/Ollama";
+      // Seed realistic sample items for immediate Canvas preview
+      if (!closetItems.length) {
+        closetItems = [
+          { item_id: "demo-1", ...QUICK_PRESETS.puffer, detector: "sample" },
+          { item_id: "demo-2", ...QUICK_PRESETS.hoodie, detector: "sample" },
+          { item_id: "demo-3", ...QUICK_PRESETS.tee, detector: "sample" },
+          { item_id: "demo-4", ...QUICK_PRESETS.cap, detector: "sample" },
+        ];
+      }
+    }
+
+    function renderCloset() {
+      const grid = document.getElementById("closetGrid");
+      if (!closetItems.length) {
+        grid.innerHTML = `<p class="muted" style="grid-column:1/-1;">No garments yet. Upload photos above or tap a quick-add item.</p>`;
+        return;
+      }
+      grid.innerHTML = closetItems.map(item => {
+        const bg = SWATCH_COLORS[item.fabric] || SWATCH_COLORS.blend;
+        const visual = item.photo_url
+          ? `<img src="${item.photo_url}" alt="${item.item_type}" />`
+          : `<div style="width:100%;height:100%;background:${bg};display:flex;align-items:flex-end;">
+               <div class="swatch-label"><span>${item.category}</span><span>${item.warmth}/5 warmth</span></div>
+             </div>`;
+        return `
+          <article class="garment-tile">
+            <div class="garment-visual">${visual}</div>
+            <div class="media-caption">
+              <span class="label-medium">${item.item_type}</span>
+              <span class="muted">${item.best_stage}</span>
+            </div>
+            <div class="caption-meta">
+              <label>Est. fabric:
+                <select class="fabric-select" data-id="${item.item_id}">
+                  ${["cotton","fleece","wool","nylon","polyester","denim","blend"].map(f =>
+                    `<option value="${f}" ${item.fabric === f ? "selected" : ""}>${f}</option>`
+                  ).join("")}
+                </select>
+              </label>
+              <button class="text-action muted" style="font-size:14px;" data-del="${item.item_id}">remove</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".fabric-select").forEach(sel => {
+        sel.addEventListener("change", async e => {
+          const id = e.target.dataset.id;
+          const fabric = e.target.value;
+          const warmthMap = { cotton: 1, nylon: 3, denim: 3, polyester: 2, fleece: 4, wool: 5, blend: 3 };
+          const warmth = warmthMap[fabric] || 3;
+          const found = closetItems.find(x => x.item_id === id);
+          if (found) { found.fabric = fabric; found.warmth = warmth; }
+          if (backendOnline && !id.startsWith("demo-")) {
+            await fetch(`${API_BASE}/api/closet/${id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ fabric, warmth }),
+            });
+          }
+          renderCloset();
+        });
+      });
+
+      grid.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.del;
+          closetItems = closetItems.filter(x => x.item_id !== id);
+          if (backendOnline && !id.startsWith("demo-")) {
+            await fetch(`${API_BASE}/api/closet/${id}`, { method: "DELETE" });
+          }
+          renderCloset();
+        });
+      });
+    }
+
+    function clientSidePlan(origin, destination, travelMode, days, activity) {
+      const lookup = {
+        lucknow: { city: "Lucknow", min_c: 11, max_c: 21, rain_prob: 5 },
+        delhi: { city: "Delhi", min_c: 9, max_c: 19, rain_prob: 10 },
+        bengaluru: { city: "Bengaluru", min_c: 16, max_c: 28, rain_prob: 15 },
+        bangalore: { city: "Bengaluru", min_c: 16, max_c: 28, rain_prob: 15 },
+        shimla: { city: "Shimla", min_c: 3, max_c: 11, rain_prob: 20 },
+        mumbai: { city: "Mumbai", min_c: 21, max_c: 31, rain_prob: 5 },
+      };
+      const ow = lookup[origin.toLowerCase()] || { city: origin, min_c: 14, max_c: 22, rain_prob: 10 };
+      const dw = lookup[destination.toLowerCase()] || { city: destination, min_c: 16, max_c: 28, rain_prob: 15 };
+      const delta = +(dw.max_c - ow.min_c).toFixed(1);
+      const extraTop = activity === "casual" ? 0 : 1;
+      const extraWarm = (activity === "camping" || activity === "wedding") ? 1 : 0;
+      const minTops = Math.max(2, Math.ceil(days * 0.7));
+      const recTops = days + extraTop;
+      const maxTops = recTops + 1;
+      const minBot = Math.max(1, Math.ceil(days / 3));
+      const recBot = Math.max(2, Math.ceil(days / 2));
+      const maxBot = Math.min(days, recBot + 1);
+      const recWarm = Math.min(3, (ow.min_c <= 16 ? 1 : 0) + (dw.min_c <= 14 ? 1 : 0) + extraWarm);
+      const tops = closetItems.filter(i => i.category === "top");
+      const carryOn = closetItems.filter(i => ["outer","mid","accessory"].includes(i.category)).map(i => ({ id: i.item_id, label: i.item_type, detail: `${i.fabric} · warmth ${i.warmth}/5` }));
+      const suitcase = closetItems.filter(i => ["top","bottom"].includes(i.category)).map(i => ({ id: i.item_id, label: i.item_type, detail: `${i.fabric} · breathability ${i.breathability}/5` }));
+      if (!carryOn.length) carryOn.push({ id: "rec-1", label: "Primary Transit Layer (Hoodie / Fleece)", detail: "Wear on departure, stow before landing" });
+      if (!suitcase.length) suitcase.push({ id: "rec-2", label: `${recTops}× Breathable Cotton Tops`, detail: `For ${days}-day ${activity} trip` });
+
+      const gaps = [];
+      if (dw.max_c >= 24 && tops.length < minTops) gaps.push(`Add ${minTops - tops.length} more breathable cotton tee(s) for ${dw.city}'s ${dw.max_c}°C afternoons.`);
+      if (activity === "camping") gaps.push("Camping selected: reserve 1 dry thermal + wool socks exclusively for sleeping.");
+
+      return {
+        trip_id: "preview-local",
+        route: { origin: ow, destination: dw, travel_mode: travelMode, days, activity },
+        climate_shift_c: delta,
+        detected_inventory: { total_items: closetItems.length, complete_sets: Math.max(1, Math.min(tops.length || 1, 2)) },
+        set_range: {
+          min: { tops: minTops, bottoms: minBot, warm_layers: Math.max(0, recWarm - 1) },
+          recommended: { tops: recTops, bottoms: recBot, warm_layers: recWarm },
+          max: { tops: maxTops, bottoms: maxBot, warm_layers: recWarm + 1 },
+          buffer_set: activity === "camping"
+            ? "One dry thermal + extra wool socks strictly for sleeping."
+            : "One extra breathable tee + socks for spills or a surprise chilly evening.",
+          estimated_bag_kg: +(recTops * 0.22 + recBot * 0.45 + recWarm * 0.6 + 0.55).toFixed(1),
+          weight_saved_kg: +(Math.max(0.8, days * 1.15 - (recTops * 0.22 + recBot * 0.45 + recWarm * 0.6 + 0.55))).toFixed(1),
+        },
+        timeline: [
+          { number: "01", title: `Depart ${ow.city} · ${ow.min_c}°C–${ow.max_c}°C`, wear: "Wear your breathable cotton base with one fleece/outer layer on top so bulky clothes stay off your suitcase weight.", action: "Keep heavy layers on your body while boarding." },
+          { number: "02", title: `In Transit · ${travelMode.replace("_", " ").toUpperCase()}`, wear: "Overnight AC and window drafts drop sharply after 1 AM. Use your zip-up mid-layer and keep cap + socks in the top pocket.", action: "Never bury your warm layer at the bottom of your bag." },
+          { number: "03", title: `Arrive ${dw.city} · ${dw.min_c}°C–${dw.max_c}°C`, wear: dw.max_c >= 24 ? `Peel off your hoodie/outer before stepping out and walk into ${dw.city} in light cotton.` : `Keep your mid-layer on and unpack your backup outer layer for ${dw.min_c}°C evenings.`, action: dw.max_c >= 24 ? "Store the folded hoodie in your daypack until the return leg." : "Prep evening thermals." },
+        ],
+        bag_split: { carry_on: carryOn, suitcase },
+        gaps,
+        return_reminder: `Return leg reminder: before heading back to ${ow.city} (${ow.min_c}°C), move your warm layer and socks back into your carry-on 2 hours before departure.`,
+        ai_summary: `A ${Math.abs(delta)}°C shift between ${ow.city} and ${dw.city} means your warm layer belongs in your carry-on—not multiplied across your suitcase. Pack ${recTops} light tops, ${recBot} bottoms, ${recWarm} warm layer(s), and one emergency buffer set.`,
+      };
+    }
+
+    function renderPlan(plan) {
+      currentPlan = plan;
+      const sign = plan.climate_shift_c >= 0 ? "+" : "";
+      document.getElementById("proofNum").textContent = `${sign}${Math.round(plan.climate_shift_c)}°C`;
+      document.getElementById("proofLabel").textContent = `Climate swing · ${plan.route.origin.city} to ${plan.route.destination.city}`;
+      document.getElementById("proofSubLabel").textContent = `${plan.route.origin.min_c}°C low at departure vs. ${plan.route.destination.max_c}°C high at destination.`;
+      document.getElementById("inventorySummary").textContent = `${plan.detected_inventory.total_items} garments scanned · ${plan.detected_inventory.complete_sets} core set(s)`;
+      document.getElementById("aiSummary").textContent = plan.ai_summary;
+      document.getElementById("navAside").textContent = `${plan.route.origin.city} → ${plan.route.destination.city} · ${sign}${Math.round(plan.climate_shift_c)}°C`;
+
+      const gapsBox = document.getElementById("gapsBox");
+      gapsBox.innerHTML = (plan.gaps || []).map(g => `<p style="margin:6px 0; border-left:2px solid #000; padding-left:10px;">${g}</p>`).join("");
+
+      document.getElementById("timelineRows").innerHTML = plan.timeline.map(st => `
+        <div class="numbered-row">
+          <div class="row-num statement">${st.number}</div>
+          <div class="row-body">
+            <p class="label-medium">${st.title}</p>
+            <p style="margin-top:10px;">${st.wear}</p>
+            <p class="row-stage-meta">${st.action}</p>
+          </div>
+        </div>
+      `).join("");
+
+      const renderBag = (elId, items) => {
+        document.getElementById(elId).innerHTML = items.map(it => {
+          const checked = checkedSet.has(it.id);
+          return `
+            <label class="checklist-row ${checked ? "done" : ""}" data-check="${it.id}">
+              <span><input type="checkbox" ${checked ? "checked" : ""} /><span class="item-name">${it.label}</span></span>
+              <span class="muted" style="font-size:14px;">${it.detail}</span>
+            </label>
+          `;
+        }).join("");
+        document.getElementById(elId).querySelectorAll(".checklist-row").forEach(row => {
+          row.addEventListener("click", async e => {
+            if (e.target.tagName === "INPUT") {
+              const id = row.dataset.check;
+              if (e.target.checked) checkedSet.add(id); else checkedSet.delete(id);
+              row.classList.toggle("done", e.target.checked);
+              if (backendOnline && currentPlan?.trip_id && !currentPlan.trip_id.startsWith("preview-")) {
+                await fetch(`${API_BASE}/api/share/${currentPlan.trip_id}/checks`, {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ checked_items: Array.from(checkedSet) }),
+                });
+              }
+            }
+          });
+        });
+      };
+      renderBag("carryOnList", plan.bag_split.carry_on);
+      renderBag("suitcaseList", plan.bag_split.suitcase);
+
+      const sr = plan.set_range;
+      document.getElementById("setMatrix").innerHTML = `
+        <div class="matrix-row"><span>Breathable tops</span><span>${sr.min.tops}</span><span>${sr.recommended.tops}</span><span>${sr.max.tops}</span></div>
+        <div class="matrix-row"><span>Bottoms (re-wearable)</span><span>${sr.min.bottoms}</span><span>${sr.recommended.bottoms}</span><span>${sr.max.bottoms}</span></div>
+        <div class="matrix-row"><span>Warm layers (transit/night)</span><span>${sr.min.warm_layers}</span><span>${sr.recommended.warm_layers}</span><span>${sr.max.warm_layers}</span></div>
+      `;
+      document.getElementById("bufferNote").textContent = `+1 Buffer: ${sr.buffer_set}`;
+      document.getElementById("weightNote").textContent = `Est. bag ${sr.estimated_bag_kg} kg · ~${sr.weight_saved_kg} kg saved vs. naive packing`;
+      document.getElementById("returnReminder").textContent = plan.return_reminder;
+    }
+
+    async function runPlan() {
+      const origin = document.getElementById("origin").value.trim() || "Lucknow";
+      const destination = document.getElementById("destination").value.trim() || "Bengaluru";
+      const travel_mode = document.getElementById("travelMode").value;
+      const days = parseInt(document.getElementById("days").value, 10) || 4;
+      const activity = document.getElementById("activity").value;
+
+      if (backendOnline) {
+        try {
+          const res = await fetch(`${API_BASE}/api/plan`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ origin, destination, travel_mode, days, activity }),
+          });
+          if (res.ok) {
+            renderPlan(await res.json());
+            return;
+          }
+        } catch (_) {}
+      }
+      renderPlan(clientSidePlan(origin, destination, travel_mode, days, activity));
+    }
+
+    // Event bindings
+    document.getElementById("planBtn").addEventListener("click", runPlan);
+
+    document.querySelectorAll("[data-chip]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const preset = QUICK_PRESETS[btn.dataset.chip];
+        if (!preset) return;
+        if (backendOnline) {
+          const res = await fetch(`${API_BASE}/api/closet/quick`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(preset),
+          });
+          if (res.ok) closetItems.unshift(await res.json());
+        } else {
+          closetItems.unshift({ item_id: `local-${Date.now()}`, ...preset });
+        }
+        renderCloset();
+        runPlan();
+      });
+    });
+
+    document.getElementById("fileInput").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      document.getElementById("drop-label").textContent = `Analyzing ${files.length} garment(s)…`;
+      if (backendOnline) {
+        const form = new FormData();
+        files.forEach(f => form.append("files", f));
+        const res = await fetch(`${API_BASE}/api/analyze`, { method: "POST", body: form });
+        if (res.ok) {
+          const data = await res.json();
+          closetItems = [...(data.items || []), ...closetItems];
+        }
+      } else {
+        for (const f of files) {
+          const url = URL.createObjectURL(f);
+          closetItems.unshift({
+            item_id: `preview-${Date.now()}-${Math.random()}`,
+            item_type: f.name.replace(/\.[^/.]+$/, "").slice(0, 18) || "Uploaded garment",
+            category: "mid",
+            fabric: "fleece",
+            warmth: 4,
+            breathability: 2,
+            best_stage: "Transit (AC / Overnight)",
+            photo_url: url,
+          });
+        }
+      }
+      document.getElementById("drop-label").textContent = "Upload clothing photos (S3 → Ollama Vision)";
+      e.target.value = "";
+      renderCloset();
+      runPlan();
+    });
+
+    document.getElementById("copyChecklistBtn").addEventListener("click", async () => {
+      if (!currentPlan) return;
+      const p = currentPlan;
+      const text = [
+        `Layerline Packing Checklist: ${p.route.origin.city} → ${p.route.destination.city} (${p.route.days} days)`,
+        `Climate swing: ${p.climate_shift_c >= 0 ? "+" : ""}${Math.round(p.climate_shift_c)}°C`,
+        "",
+        "CARRY-ON (Keep handy in transit):",
+        ...p.bag_split.carry_on.map(i => `☐ ${i.label} (${i.detail})`),
+        "",
+        "MAIN SUITCASE:",
+        ...p.bag_split.suitcase.map(i => `☐ ${i.label} (${i.detail})`),
+        "",
+        `+1 Buffer: ${p.set_range.buffer_set}`,
+        p.return_reminder,
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyStatus").textContent = "Copied to clipboard.";
+      } catch (_) {
+        document.getElementById("copyStatus").textContent = "Clipboard blocked — select text manually.";
+      }
+      setTimeout(() => (document.getElementById("copyStatus").textContent = ""), 3000);
+    });
+
+    // Floating nav drawer & scroll chip
+    const navPlus = document.getElementById("navPlus");
+    const navDrawer = document.getElementById("navDrawer");
+    navPlus.addEventListener("click", () => {
+      navPlus.classList.toggle("open");
+      navDrawer.classList.toggle("open");
+    });
+    navDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      navPlus.classList.remove("open");
+      navDrawer.classList.remove("open");
+    }));
+
+    const sections = [
+      ["overview", "Overview"],
+      ["trip", "Trip"],
+      ["closet", "Wardrobe"],
+      ["timeline", "Timeline"],
+      ["bags", "Bag Split"],
+    ];
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY + window.innerHeight * 0.45;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i][0]);
+        if (el && el.offsetTop <= y) {
+          document.getElementById("navChip").textContent = sections[i][1];
+          break;
+        }
+      }
+    }, { passive: true });
+
+    // Init
+    (async () => {
+      await checkBackend();
+      renderCloset();
+      await runPlan();
+    })();
+  </script>
+</body>
+</html>
